@@ -7,7 +7,7 @@ const fmt = n => Number(n).toLocaleString("en-IN");
 
 /* ---------- UI strings ---------- */
 const T = {
-  en: { map: "Map", districts: "Districts", study: "Study", revise: "Revise", lang: "हिं",
+  en: { home: "Home", map: "Map", districts: "Districts", study: "Study", revise: "Revise", lang: "हिं",
     title: "Bihar Atlas", tag: "Districts, rivers, heritage and people of Bihar, in English and हिंदी",
     layers: "Layers", labels: "District names", colour: "Colour districts by",
     mapTitle: "38 districts in 9 divisions", mapHint: "Click a district or a marker. Drag to pan.",
@@ -33,7 +33,7 @@ const T = {
     qRight: "Correct!", qWrong: "Not quite. It was", qScore: "Score", qDone: "Round finished", qAgain: "Play again",
     qIntro: "Two ways to revise: find a named district on the map, or name the district that lights up. Each round has 10 questions.",
     qDiv: "Limit to division", all: "All of Bihar", ramsar: "Ramsar", unesco: "UNESCO", in: "in" },
-  hi: { map: "मानचित्र", districts: "जिले", study: "अध्ययन", revise: "दोहराएँ", lang: "EN",
+  hi: { home: "मुखपृष्ठ", map: "मानचित्र", districts: "जिले", study: "अध्ययन", revise: "दोहराएँ", lang: "EN",
     title: "बिहार एटलस", tag: "बिहार के जिले, नदियाँ, धरोहर और लोग, हिंदी व English में",
     layers: "परतें", labels: "जिलों के नाम", colour: "जिलों का रंग इस आधार पर",
     mapTitle: "9 प्रमंडलों में 38 जिले", mapHint: "किसी जिले या चिह्न पर क्लिक करें। खिसकाने के लिए खींचें।",
@@ -353,7 +353,7 @@ qsvg.addEventListener("click", e => { const p = e.target.closest(".d"); if (!p |
 function applyLang() {
   document.documentElement.lang = S.lang;
   $("t-title").firstChild.nodeValue = t("title");
-  const ids = { "t-tag": "tag", "n-map": "map", "n-districts": "districts", "n-study": "study", "n-revise": "revise", lang: "lang", "t-layers": "layers", "t-labels": "labels", "t-colour": "colour", mapTitle: "mapTitle", mapHint: "mapHint", "t-alld": "alld", "t-allsub": "allsub", "t-foot": "foot" };
+  const ids = { "t-tag": "tag", "n-home": "home", "n-map": "map", "n-districts": "districts", "n-study": "study", "n-revise": "revise", lang: "lang", "t-layers": "layers", "t-labels": "labels", "t-colour": "colour", mapTitle: "mapTitle", mapHint: "mapHint", "t-alld": "alld", "t-allsub": "allsub", "t-foot": "foot" };
   for (const [id, k] of Object.entries(ids)) $(id).textContent = t(k);
   $("t-credit").innerHTML = S.lang === "hi" ? `सीमाएँ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap योगदानकर्ता</a> (ODbL), अनुमानित। नदियों की रेखाएँ रेखाचित्र हैं।` : `Boundaries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), approximate. River lines are sketches.`;
   drawControls(); drawMap(); drawProfile(); drawTable(); drawStudy(); qDraw();

@@ -2,7 +2,7 @@
 
 An interactive, bilingual (English / हिंदी) study atlas of Bihar for BPSC and other state exam preparation.
 
-Open `index.html` in a browser. There is no build step and no library.
+Open `index.html` in a browser, or visit https://ritikranjan1920.github.io/bpsc/atlas/. There is no build step and no library.
 
 ## Views
 
