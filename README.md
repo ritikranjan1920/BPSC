@@ -10,11 +10,12 @@ How Bihar became what it is: an illustrated story of Bihar's land, history, bord
 | --- | --- |
 | `index.html` | Home page and chapter list |
 | `story/the-land.html` | Chapter 1: physiography, rivers, the Kosi, climate, soils, floods |
+| `story/magadha.html` | Chapter 2: mahajanapadas, Vaishali, the rise of Magadha, the Buddha and Mahavira |
 | `story/borders.html` | Chapter 6: how the borders were drawn, 1765 → 2000 |
 | `atlas/` | Bihar Atlas: interactive map of all 38 districts, study notes and a map quiz |
 | `assets/` | Shared styles (`site.css`), story engine (`story.js`) and neighbouring-state outlines |
 
-Chapters 2–5 and 7–9 are planned (Magadha and Vaishali; Maurya to Gupta; Palas to Mughals; Company rule; freedom struggle; since independence; Bihar today).
+Chapters 3–5 and 7–9 are planned (Maurya to Gupta; Palas to Mughals; Company rule; freedom struggle; since independence; Bihar today).
 
 Plain HTML, CSS and JavaScript: no build step and no libraries. Open `index.html` in a browser, or serve the folder with any static server.
 
