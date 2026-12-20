@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bihar Atlas</title>
+<meta name="claude:search" content="An interactive bilingual (English and Hindi) study atlas of Bihar for state exam preparation. Click any of the 38 districts on the map to see its Census 2011 profile, switch on layers for rivers, heritage sites, wildlife areas, GI products, minerals and bridges, and test yourself with a map quiz. Styled in Madhubani colours: vermilion, turmeric and black line work. Similar to an interactive district map or geography revision tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fffaf0,#16100c);--ink:light-dark(#1d1410,#f6ead8);--soft:light-dark(#6b5a4c,#c4b29c);
+  --card:light-dark(#ffffff,#221913);--line:light-dark(#e9dcc6,#3a2d23);
+  --red:#c8281e;--redInk:light-dark(#a31f17,#ff7a5c);--sun:#f2b01e;--leaf:#2f7d3a;
+  --land:light-dark(#f7ecd6,#2a2019);--edge:light-dark(#1d1410,#0d0907);--water:light-dark(#2b78c5,#5fa8ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.1;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+
+/* Header: vermilion field with a Madhubani-style border strip */
+header{background:var(--red);color:#fff7e6}
+header .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:14px 10px;max-width:1400px;margin:auto}
+header h1{font-size:clamp(30px,4.4vw,46px);color:#fff7e6}
+header h1 small{font-family:Mukta,sans-serif;font-size:15px;font-weight:600;display:block;color:#ffd77a;letter-spacing:0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto;align-items:center}
+nav a{color:#fff7e6;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:#fff7e6;color:var(--red)}
+nav a:hover{background:rgba(255,247,230,.18)}nav a[aria-current=page]:hover{background:#fff7e6}
+#lang{background:var(--sun);color:#1d1410;border:0;border-radius:999px;font-weight:800;min-height:44px;padding:0 16px}
+.strip{height:18px;background:
+  repeating-linear-gradient(90deg,transparent 0 6px,#1d1410 6px 8px,transparent 8px 14px) 0 0/14px 4px repeat-x,
+  linear-gradient(135deg,var(--sun) 25%,transparent 25%) 0 4px/14px 14px repeat-x,
+  linear-gradient(225deg,var(--sun) 25%,transparent 25%) 0 4px/14px 14px repeat-x,#1d1410}
+
+main{max-width:1400px;margin:auto}
+section[data-view]{display:none;padding-block:18px 40px}
+section[data-view].on{display:block}
+
+/* Map view */
+.mapgrid{display:grid;gap:16px;grid-template-columns:minmax(0,250px) minmax(0,1fr) minmax(0,330px);align-items:start}
+@media(max-width:1150px){.mapgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mapbox{grid-column:1/-1;order:-1}}
+@media(max-width:700px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{font-size:22px;margin-bottom:8px}
+.panel h3{font-size:18px;margin:14px 0 6px}
+label.row{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}
+label.row input{width:20px;height:20px;accent-color:var(--red)}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid var(--edge)}
+.sw.ln{border-radius:2px;height:5px;border:0}
+select{min-height:44px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.mapbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.maphead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px 0}
+.maphead h2{font-size:clamp(22px,2.6vw,30px)}
+.maphead p{margin:0;color:var(--soft);font-size:14px}
+#amap{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+#amap.drag{cursor:grabbing}
+#amap .d,#qmap .d{stroke:var(--edge);stroke-width:.8;vector-effect:non-scaling-stroke;transition:fill .25s}
+#amap .d:hover{filter:brightness(1.08)}
+#amap .d.sel{stroke-width:3;stroke:var(--ink)}
+#amap .lbl{font:600 8.5px Mukta,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:2.6px;pointer-events:none;text-anchor:middle}
+#amap .rv{fill:none;stroke:var(--water);stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+#amap .rvl{font:italic 600 8px Mukta,sans-serif;fill:var(--water);paint-order:stroke;stroke:var(--card);stroke-width:2.4px;pointer-events:none}
+#amap .pt{stroke:#fff;stroke-width:1.4;vector-effect:non-scaling-stroke;cursor:pointer}
+#amap .pt:hover,#amap .pt.sel{stroke:var(--ink);stroke-width:2.5}
+#qmap .d{cursor:pointer}#qmap .q-ok{fill:#2f9d4c!important}#qmap .q-bad{fill:#c8281e!important}#qmap .q-show{fill:var(--sun)!important}
+.zoom{position:absolute;right:10px;top:64px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:800}
+.legend{padding:8px 14px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.ramp{flex:1 1 220px;height:12px;border-radius:6px;border:1px solid var(--line)}
+.credit{font-size:13px;color:var(--soft);padding:0 14px 12px}
+.credit a{color:inherit}
+
+/* Profile */
+.pname{font-family:"Yatra One",serif;font-size:32px;line-height:1.05}
+.psub{color:var(--soft);margin:2px 0 12px}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600;color:#fff;margin:0 4px 4px 0}
+.metric{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0}
+.metric b{font-size:20px}
+.metric .rk{color:var(--soft);font-size:14px;text-align:end}
+.bar{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--red)}
+.bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.flist{margin:6px 0 0;padding:0;list-style:none}
+.flist li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.flist button{all:unset;cursor:pointer;font-weight:600;color:var(--redInk)}
+.flist button:focus-visible{outline:3px solid var(--sun)}
+.hint{color:var(--soft);font-size:14px}
+.muted{color:var(--soft)}
+
+/* Districts view */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.tools input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px;flex:1 1 220px}
+.tools select{width:auto;flex:0 1 240px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:light-dark(#fff3dc,#2c2119)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+
+/* Study view */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin:14px 0 24px}
+.hero div{background:var(--card);padding:14px 16px}
+.hero b{display:block;font-family:"Yatra One",serif;font-size:clamp(26px,3vw,36px);font-weight:400;color:var(--redInk);line-height:1.1}
+.hero span{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-bottom:18px}
+.study h2{font-size:26px;margin-bottom:10px}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.rec button{all:unset;cursor:pointer;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.rec button:focus-visible{outline:3px solid var(--sun)}
+.rec small{color:var(--soft);display:block;font-size:13px}
+.rec strong{font-size:19px;display:block}
+.hb{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px}
+.hb .t{height:16px;border-radius:4px}
+.pair{border-top:1px solid var(--line);padding:10px 0}
+.pair b{color:var(--redInk)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.tl li b{color:var(--redInk);font-variant-numeric:tabular-nums}
+.chain{padding:10px 0;border-top:1px solid var(--line)}
+.sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.sym div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sym small{display:block;color:var(--soft);font-size:13px}
+
+/* Revise */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:16px;align-items:start}
+@media(max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.qbig{font-family:"Yatra One",serif;font-size:clamp(30px,4vw,44px);color:var(--redInk);line-height:1.1;margin:4px 0 8px}
+.btn{min-height:44px;border-radius:999px;border:0;background:var(--red);color:#fff7e6;font-weight:800;padding:0 20px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);text-align:start;padding:0 14px;font-weight:600}
+.score{font-size:15px;color:var(--soft)}
+footer{background:#1d1410;color:#e9dcc6;font-size:14px;padding-block:18px}
+footer a{color:#ffd77a}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top band">
+    <h1 id="t-title">Bihar Atlas<small id="t-tag">Districts, rivers, heritage and people of Bihar, in English and हिंदी</small></h1>
+    <nav aria-label="Views">
+      <a href="#map" data-go="map" id="n-map">Map</a>
+      <a href="#districts" data-go="districts" id="n-districts">Districts</a>
+      <a href="#study" data-go="study" id="n-study">Study</a>
+      <a href="#revise" data-go="revise" id="n-revise">Revise</a>
+      <button id="lang" type="button" aria-label="Switch language">हिं</button>
+    </nav>
+  </div>
+  <div class="strip" aria-hidden="true"></div>
+</header>
+
+<main class="band">
+  <!-- MAP -->
+  <section data-view="map" id="v-map">
+    <div class="mapgrid">
+      <aside class="panel" id="ctrl">
+        <h2 id="t-layers">Layers</h2>
+        <div id="layerList"></div>
+        <label class="row"><input type="checkbox" id="lyr-labels" checked><span id="t-labels">District names</span></label>
+        <h3 id="t-colour">Colour districts by</h3>
+        <select id="colorBy" aria-labelledby="t-colour"></select>
+      </aside>
+
+      <div class="mapbox">
+        <div class="maphead">
+          <div><h2 id="mapTitle">38 districts in 9 divisions</h2><p id="mapHint">Click a district or a marker. Drag to pan.</p></div>
+        </div>
+        <svg id="amap" role="img" aria-label="Map of Bihar's districts"></svg>
+        <div class="zoom">
+          <button type="button" id="zin" aria-label="Zoom in">+</button>
+          <button type="button" id="zout" aria-label="Zoom out">−</button>
+          <button type="button" id="zreset" aria-label="Reset view">⟲</button>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="credit" id="t-credit">Boundaries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), approximate. River lines are sketches.</div>
+      </div>
+
+      <aside class="panel" id="profile" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <!-- DISTRICTS -->
+  <section data-view="districts" id="v-districts">
+    <h2 id="t-alld" style="font-size:clamp(28px,3.4vw,40px)">All 38 districts</h2>
+    <p class="muted" id="t-allsub">Census 2011 figures. Click a row to open that district on the map.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search a district, HQ or division" aria-label="Search districts">
+      <select id="sort" aria-label="Sort by"></select>
+    </div>
+    <div class="scroll"><table class="stack" id="dtable"></table></div>
+  </section>
+
+  <!-- STUDY -->
+  <section data-view="study" id="v-study" class="study"></section>
+
+  <!-- REVISE -->
+  <section data-view="revise" id="v-revise">
+    <div class="quiz">
+      <div class="mapbox"><svg id="qmap" role="img" aria-label="Quiz map of Bihar"></svg></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div style="max-width:1400px;margin:auto" id="t-foot">District figures: Census of India 2011. Positions of places are approximate and river courses are simplified. Boundaries © OpenStreetMap contributors (ODbL). Check important facts against official sources before an exam.</div>
+</footer>
+
+<script src="data/geo.js"></script>
+<script src="data/facts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
