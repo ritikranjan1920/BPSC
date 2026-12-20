@@ -11,9 +11,10 @@ How Bihar became what it is: an illustrated story of Bihar's land, history, bord
 | `index.html` | Home page and chapter list |
 | `story/the-land.html` | Chapter 1: physiography, rivers, the Kosi, climate, soils, floods |
 | `story/magadha.html` | Chapter 2: mahajanapadas, Vaishali, the rise of Magadha, the Buddha and Mahavira |
+| `story/empire.html` | Chapter 3: Maurya and Gupta empires, Ashoka's edicts, Aryabhata, Nalanda |
 | `story/borders.html` | Chapter 6: how the borders were drawn, 1765 → 2000 |
 | `atlas/` | Bihar Atlas: interactive map of all 38 districts, study notes and a map quiz |
-| `assets/` | Shared styles (`site.css`), story engine (`story.js`) and neighbouring-state outlines |
+| `assets/` | Shared styles (`site.css`), story engine (`story.js`) neighbouring-state outlines and all-India state outlines (`geo-india.js`) |
 
 Chapters 3–5 and 7–9 are planned (Maurya to Gupta; Palas to Mughals; Company rule; freedom struggle; since independence; Bihar today).
 
