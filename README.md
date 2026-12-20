@@ -13,6 +13,7 @@ How Bihar became what it is: an illustrated story of Bihar's land, history, bord
 | `story/magadha.html` | Chapter 2: mahajanapadas, Vaishali, the rise of Magadha, the Buddha and Mahavira |
 | `story/empire.html` | Chapter 3: Maurya and Gupta empires, Ashoka's edicts, Aryabhata, Nalanda |
 | `story/medieval.html` | Chapter 4: Palas, Vikramashila, Mithila, Turkish conquest, Sufis, Sher Shah, Mughal subah |
+| `story/company.html` | Chapter 5: Buxar, Diwani, Permanent Settlement, opium and indigo, tribal risings, 1857, Kunwar Singh |
 | `story/borders.html` | Chapter 6: how the borders were drawn, 1765 → 2000 |
 | `atlas/` | Bihar Atlas: interactive map of all 38 districts, study notes and a map quiz |
 | `assets/` | Shared styles (`site.css`), story engine (`story.js`) neighbouring-state outlines and all-India state outlines (`geo-india.js`) |
